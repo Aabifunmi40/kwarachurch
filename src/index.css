@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Outfit", sans-serif;
+  --font-body: "Outfit", sans-serif;
+  --font-serif: "Playfair Display", serif;
+
+  --color-navy: #0b1f3a;
+  --color-navy-light: #14325c;
+  --color-navy-deep: #07142a;
+  --color-flame: #e8751a;
+  --color-flame-dark: #c75f0e;
+  --color-gold: #f4b63f;
+  --color-sky: #bfe6ea;
+  --color-blush: #fde7d3;
+  --color-cream: #fffaf3;
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: var(--color-navy);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-flame);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-flame);
+  border-radius: 10px;
+}
