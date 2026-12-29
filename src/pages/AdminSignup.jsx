@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-const ROOT = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/(api)?\/?$/, "");
+const ROOT = (
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? "http://localhost:5000" : "https://kwarabackend.onrender.com")
+).replace(/\/(api)?\/?$/, "");
 const input = "w-full rounded-lg border border-slate-300 px-4 py-3";
 
 export default function AdminSignup() {
@@ -19,7 +22,7 @@ export default function AdminSignup() {
         body: JSON.stringify({ email, password }),
       });
       const data = await res.json().catch(() => ({}));
-      setMessage(data.message || `Error ${res.status}`);
+      setMessage(data.message || (res.ok ? "Account created." : `Error ${res.status}`));
     } catch {
       setMessage("Could not reach the server.");
     }
