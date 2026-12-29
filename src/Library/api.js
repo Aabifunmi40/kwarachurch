@@ -1,4 +1,7 @@
-const ROOT = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/(api)?\/?$/, "");
+const ROOT = (
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? "http://localhost:5000" : "https://kwarabackend.onrender.com")
+).replace(/\/(api)?\/?$/, "");
 const BASE = `${ROOT}/api`;
 
 export async function api(path, { method = "GET", body, token } = {}) {
