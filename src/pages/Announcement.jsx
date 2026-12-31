@@ -1,44 +1,45 @@
-
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { api } from "../Library/api";
 
-export default function Announcement() {
-  const [items, setItems] = useState([]);
-  const [status, setStatus] = useState("loading");
+export default function Announcements() {
+  const [news, setNews] = useState([]);
 
   useEffect(() => {
     api("/announcements")
-      .then((data) => {
-        setItems(Array.isArray(data) ? data : data.announcements || []);
-        setStatus("done");
-      })
-      .catch((err) => {
-        console.error(err);
-        setStatus("error");
-      });
+      .then((data) => setNews(Array.isArray(data) ? data : []))
+      .catch((err) => console.error("Could not load announcements:", err.message));
   }, []);
 
+  if (news.length === 0) return null;
+
   return (
-    <section className="bg-cream px-5 py-20">
-      <div className="mx-auto max-w-6xl">
-        <h2 className="text-center text-3xl font-extrabold text-navy md:text-4xl">
-          Announcements
-        </h2>
+    <section className="mx-auto max-w-5xl px-5 py-16 text-[#0F1F4B]">
+      <h2 className="text-center font-serif text-4xl font-bold">Announcements</h2>
+      <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-[#E8751A]" />
 
-        <p className="mt-4 text-center text-navy/60">
-          {status === "loading" && "Loading announcements..."}
-          {status === "error" && "Could not load announcements."}
-          {status === "done" && items.length === 0 && "No announcements yet."}
-        </p>
-
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {items.map((a) => (
-            <article key={a._id} className="rounded-[2rem] bg-white p-8 shadow-lg shadow-navy/10">
-              <h3 className="text-xl font-bold text-navy">{a.title}</h3>
-              <p className="mt-3 text-navy/70">{a.body || a.content || a.message}</p>
-            </article>
-          ))}
-        </div>
+      <div className="mt-10 grid gap-6 md:grid-cols-3">
+        {news.slice(0, 3).map((item, i) => (
+          <motion.article
+            key={item._id}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            whileHover={{ y: -8 }}
+            transition={{ delay: i * 0.12 }}
+            className="rounded-2xl border-t-4 border-[#E8751A] bg-white p-6 shadow-xl"
+          >
+            <p className="text-sm text-slate-500">
+              {new Date(item.createdAt).toLocaleDateString("en-NG", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })}
+            </p>
+            <h3 className="mt-2 font-serif text-xl font-semibold">{item.title}</h3>
+            <p className="mt-2 whitespace-pre-line text-slate-700">{item.body}</p>
+          </motion.article>
+        ))}
       </div>
     </section>
   );
