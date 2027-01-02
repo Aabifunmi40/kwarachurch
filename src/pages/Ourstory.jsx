@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { FaFire, FaTheaterMasks, FaHandsHelping, FaPray } from "react-icons/fa";
 import pastorandmrs from "../assets/pastorandmrs.jpeg";
-import pastor from "../assets/pastor.jpeg";
+import kwara3 from "../assets/kwara3.jpeg";
 import logo from "../assets/logo.jpeg";
 
 // position says which part of each photo stays inside the circle
 const photos = [
-  { src: pastor, alt: "The founder of the ministry", position: "object-[90%_50%]" },
+  { src: kwara3, alt: "The founder of the ministry", position: "object-[90%_50%]" },
   { src: pastorandmrs, alt: "The founder of the ministry and his wife", position: "object-top" },
 ];
 

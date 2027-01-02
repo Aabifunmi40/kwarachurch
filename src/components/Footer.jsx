@@ -9,12 +9,32 @@ import {
   FaArrowUp,
 } from "react-icons/fa";
 
+// Pastor's WhatsApp: 07060652306 in international format
+const WHATSAPP_LINK = `https://wa.me/2347060652306?text=${encodeURIComponent(
+  "Good day Pastor, I would like to join the church."
+)}`;
+
 const socials = [
-  { icon: <FaFacebookF />, label: "Facebook", href: "#" },
-  { icon: <FaInstagram />, label: "Instagram", href: "#" },
-  { icon: <FaYoutube />, label: "YouTube", href: "#" },
-  { icon: <FaWhatsapp />, label: "WhatsApp", href: "#" },
+  {
+    icon: <FaFacebookF />,
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61598055374287",
+  },
+  {
+    icon: <FaInstagram />,
+    label: "Instagram",
+    href: "https://www.instagram.com/workforchristministry",
+  },
+  {
+    icon: <FaYoutube />,
+    label: "YouTube",
+    href: "https://www.youtube.com/@WorkforChristministry",
+  },
+  { icon: <FaWhatsapp />, label: "WhatsApp", href: WHATSAPP_LINK },
 ];
+
+const quickLinkClass =
+  "inline-block transition-transform hover:translate-x-2 hover:text-flame";
 
 export default function Footer() {
   return (
@@ -45,21 +65,31 @@ export default function Footer() {
         <div>
           <h4 className="font-heading text-xl font-bold text-flame">Quick Links</h4>
           <ul className="mt-5 space-y-3 text-sm text-white/80">
-            {[
-              ["/programs", "Programs"],
-              ["/gallery", "Gallery"],
-              ["/join-us", "Join Us"],
-              ["/account", "Church Account"],
-            ].map(([to, label]) => (
-              <li key={to}>
-                <Link
-                  to={to}
-                  className="inline-block transition-transform hover:translate-x-2 hover:text-flame"
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
+            <li>
+              <Link to="/programs" className={quickLinkClass}>
+                Programs
+              </Link>
+            </li>
+            <li>
+              <Link to="/gallery" className={quickLinkClass}>
+                Gallery
+              </Link>
+            </li>
+            <li>
+              <a
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={quickLinkClass}
+              >
+                Join Us
+              </a>
+            </li>
+            <li>
+              <Link to="/account" className={quickLinkClass}>
+                Church Account
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -70,6 +100,8 @@ export default function Footer() {
               <motion.a
                 key={s.label}
                 href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={s.label}
                 whileHover={{ y: -5, scale: 1.1 }}
                 className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-lg transition-colors hover:bg-flame"

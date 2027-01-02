@@ -10,7 +10,6 @@ import {
   FaTheaterMasks,
   FaPrayingHands,
   FaBookOpen,
-  FaChurch,
   FaQuoteLeft,
   FaArrowRight,
   FaFacebookF,
@@ -19,26 +18,10 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 
-import pastorandmrs from "../assets/pastorandmrs.jpeg";
-import pastor from "../assets/pastor.jpeg";
 import kwara2 from "../assets/kwara2.jpeg";
-import film from "../assets/film.jpeg";
-import film2 from "../assets/film2.jpeg";
+import kwara4 from "../assets/kwara4.jpeg";
 import outreach from "../assets/outreach.jpeg";
-
-/* =====================================================
-   HERO PHOTOS
-   Put real photos in the /public/images folder and
-   replace null with the path, e.g. "/images/hero-1.jpg"
-   ===================================================== */
-const heroPhotos = {
-  p1: pastor,
-  p2: film,
-  p3: pastorandmrs,
-  p4: film2,
-  p5: kwara2,
-  p6: outreach,
-};
+import foundation from "../assets/foundation.jpeg";
 
 /* ---------- animation helpers ---------- */
 const ease = [0.22, 1, 0.36, 1];
@@ -102,38 +85,12 @@ function SectionHeading({ eyebrow, title, light = false, align = "center" }) {
   );
 }
 
-/* ---------- capsule (pill) frame: photo or colored placeholder ---------- */
 const capsuleColors = {
   gold: "bg-gold text-navy",
   flame: "bg-flame text-white",
   sky: "bg-sky text-navy",
   navy: "bg-navy text-flame",
 };
-
-function Capsule({ src, color = "gold", icon, className = "", delay = 0, floatDuration = 5 }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 90 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1, delay, ease }}
-      className={className}
-    >
-      <motion.div
-        animate={{ y: [0, -14, 0] }}
-        transition={{ duration: floatDuration, repeat: Infinity, ease: "easeInOut" }}
-        className={`relative h-full w-full overflow-hidden rounded-full shadow-xl shadow-navy/10 ${capsuleColors[color]}`}
-      >
-        {src ? (
-          <img src={src} alt="" className="h-full w-full object-cover" />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center text-4xl opacity-90 md:text-5xl">
-            {icon}
-          </div>
-        )}
-      </motion.div>
-    </motion.div>
-  );
-}
 
 /* ---------- floating dots ---------- */
 const dots = [
@@ -179,18 +136,19 @@ const pillars = [
   { icon: <FaBookOpen />, title: "The Word", text: "Building lives on the truth of Scripture.", color: "sky" },
 ];
 
-const galleryCapsules = [
-  { color: "gold", icon: <FaChurch />, offset: "" },
-  { color: "navy", icon: <FaPrayingHands />, offset: "md:mt-12" },
-  { color: "sky", icon: <FaHandHoldingHeart />, offset: "" },
-  { color: "flame", icon: <FaTheaterMasks />, offset: "md:mt-12" },
+/* ---------- gallery preview photos ---------- */
+const galleryPhotos = [
+  { src: outreach },
+  { src: kwara2 },
 ];
 
+const WHATSAPP_LINK = "https://wa.me/2347060652306";
+
 const socials = [
-  { icon: <FaFacebookF />, label: "Facebook", href: "#" },
-  { icon: <FaInstagram />, label: "Instagram", href: "#" },
-  { icon: <FaYoutube />, label: "YouTube", href: "#" },
-  { icon: <FaWhatsapp />, label: "WhatsApp", href: "#" },
+  { icon: <FaFacebookF />, label: "Facebook", href: "https://www.facebook.com/profile.php?id=61598055374287" },
+  { icon: <FaInstagram />, label: "Instagram", href: "https://www.instagram.com/workforchristministry" },
+  { icon: <FaYoutube />, label: "YouTube", href: "https://www.youtube.com/@WorkforChristministry" },
+  { icon: <FaWhatsapp />, label: "WhatsApp", href: WHATSAPP_LINK },
 ];
 
 const bannerPhrase = "Snatch others from the fire and save them  •  Jude 1:23a  •  ";
@@ -266,29 +224,25 @@ export default function Home() {
             </motion.div>
           </div>
 
-          {/* RIGHT: capsule cluster */}
-          <div className="mx-auto grid w-full max-w-md grid-cols-3 items-start gap-3 sm:max-w-lg sm:gap-4 lg:max-w-none">
-            <div className="mt-14 flex flex-col gap-3 sm:mt-20 sm:gap-4">
-              <Capsule src={heroPhotos.p1} color="gold" icon={<FaPrayingHands />} delay={0.3} floatDuration={5}
-                className="h-56 sm:h-72 lg:h-80" />
-              <Capsule src={heroPhotos.p2} color="navy" icon={<FaFire />} delay={0.6} floatDuration={6}
-                className="h-32 sm:h-44 lg:h-52" />
-            </div>
-
-            <div className="flex flex-col gap-3 sm:gap-4">
-              <Capsule src={heroPhotos.p3} color="flame" icon={<FaChurch />} delay={0.45} floatDuration={5.5}
-                className="h-64 sm:h-80 lg:h-96" />
-              <Capsule src={heroPhotos.p4} color="sky" icon={<FaBookOpen />} delay={0.75} floatDuration={4.5}
-                className="h-28 sm:h-40 lg:h-44" />
-            </div>
-
-            <div className="mt-24 flex flex-col gap-3 sm:mt-32 sm:gap-4">
-              <Capsule src={heroPhotos.p5} color="sky" icon={<FaHandHoldingHeart />} delay={0.6} floatDuration={6.5}
-                className="h-52 sm:h-64 lg:h-72" />
-              <Capsule src={heroPhotos.p6} color="gold" icon={<FaTheaterMasks />} delay={0.9} floatDuration={5}
-                className="h-28 sm:h-40 lg:h-48" />
-            </div>
-          </div>
+          {/* RIGHT: one bouncing photo */}
+          <motion.div
+            initial={{ opacity: 0, y: 90 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.4, ease }}
+            className="mx-auto w-full max-w-sm sm:max-w-md"
+          >
+            <motion.div
+              animate={{ y: [0, -24, 0] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              className="overflow-hidden rounded-2xl shadow-2xl shadow-navy/20"
+            >
+              <img
+                src={kwara4}
+                alt="Work For Christ Evangelical Ministries"
+                className="block h-auto w-full"
+              />
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
@@ -436,6 +390,22 @@ export default function Home() {
         </motion.div>
       </section>
 
+      {/* ================= WELFARE FOUNDATION ================= */}
+      <section className="bg-cream px-5 py-16 text-center md:py-20">
+        <motion.div variants={stagger} {...view} className="mx-auto max-w-3xl">
+          <motion.img
+            variants={reveal}
+            src={foundation}
+            alt="Work For Christ Welfare Foundation logo"
+            className="mx-auto mb-6 h-36 w-auto max-w-full object-contain md:h-44"
+          />
+          <SectionHeading eyebrow="Our NGO" title="Work For Christ Welfare Foundation" />
+          <motion.p variants={reveal} className="mt-5 text-lg leading-relaxed text-navy/70">
+            The non-governmental organisation of Work For Christ Evangelical Ministries Intl.
+          </motion.p>
+        </motion.div>
+      </section>
+
       {/* ================= GALLERY PREVIEW ================= */}
       <section className="mx-auto max-w-6xl px-5 py-20 md:py-28">
         <motion.div variants={stagger} {...view}>
@@ -444,21 +414,18 @@ export default function Home() {
             Moments from programs and outreaches the Lord has helped us hold.
           </motion.p>
 
-          {/* Placeholder capsules: later replaced with images fetched from the backend */}
-          <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-            {galleryCapsules.map((g, i) => (
+          <div className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-2 md:gap-8">
+            {galleryPhotos.map((g, i) => (
               <motion.div
                 key={i}
                 variants={reveal}
-                whileHover={{ y: -10 }}
-                className={`group relative h-72 overflow-hidden rounded-full md:h-96 ${capsuleColors[g.color]} ${g.offset}`}
+                className="h-80 bg-cream md:h-[30rem]"
               >
-                <div className="flex h-full w-full items-center justify-center text-5xl opacity-80 transition-transform duration-700 group-hover:scale-125">
-                  {g.icon}
-                </div>
-                <div className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-navy-deep/70 to-transparent pb-8 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-                  <span className="text-sm font-bold text-white">Program Photo</span>
-                </div>
+                <img
+                  src={g.src}
+                  alt="Church program"
+                  className="block h-full w-full object-contain"
+                />
               </motion.div>
             ))}
           </div>

@@ -13,6 +13,11 @@ const links = [
   { to: "/account", label: "Church Account" },
 ];
 
+// Pastor's WhatsApp: 07060652306 in international format
+const WHATSAPP_LINK = `https://wa.me/2347060652306?text=${encodeURIComponent(
+  "Good day Pastor, I would like to join the church."
+)}`;
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -102,12 +107,14 @@ export default function Navbar() {
 
             <span className="h-9 w-px bg-navy/70" />
 
-            <Link
-              to="/join-us"
+            <a
+              href={WHATSAPP_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
               className="whitespace-nowrap rounded-lg bg-flame px-5 py-3 text-[15px] font-semibold text-white shadow-lg shadow-flame/30 transition hover:-translate-y-0.5 hover:bg-flame-dark"
             >
               Join Us
-            </Link>
+            </a>
           </nav>
 
           <button
@@ -158,13 +165,15 @@ export default function Navbar() {
                 </motion.div>
               ))}
 
-              <Link
-                to="/join-us"
+              <a
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
                 className="mt-3 rounded-lg bg-flame px-10 py-4 text-xl font-semibold text-white shadow-lg shadow-flame/30"
               >
                 Join Us
-              </Link>
+              </a>
             </div>
           </motion.nav>
         )}
